@@ -1,0 +1,29 @@
+const express = require('express');
+const dotenv = require('dotenv');
+const connectDB = require('./config/db');
+const jobRoutes = require('./routes/jobs');
+const healthRoutes = require('./routes/health');
+
+dotenv.config();
+
+connectDB();
+
+const app = express();
+app.use(express.json());
+
+app.use('/api/health', healthRoutes);
+app.use('/api/jobs', jobRoutes);
+
+app.get('/', (req, res) => {
+  res.json({ message: 'ATS Backend API is running' });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'Server error' });
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
