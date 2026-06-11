@@ -3,6 +3,7 @@ const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const jobRoutes = require('./routes/jobs');
 const healthRoutes = require('./routes/health');
+const authRoutes = require('./routes/auth');
 
 dotenv.config();
 
@@ -12,6 +13,7 @@ const app = express();
 app.use(express.json());
 
 app.use('/api/health', healthRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
 
 app.get('/', (req, res) => {
