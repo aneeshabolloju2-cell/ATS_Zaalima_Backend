@@ -13,8 +13,8 @@ const app = express();
 app.use(express.json());
 
 app.use('/api/health', healthRoutes);
-app.use('/api/auth', authRoutes);
-app.use('/api/jobs', jobRoutes);
+app.use('/', authRoutes);
+app.use('/jobs', jobRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'ATS Backend API is running' });
