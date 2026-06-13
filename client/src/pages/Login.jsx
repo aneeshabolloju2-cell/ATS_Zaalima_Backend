@@ -29,19 +29,26 @@ function Login() {
         body: JSON.stringify(body),
       });
 
-      const data = await response.json();
-
       if (!response.ok) {
-        throw new Error(data.error || "Something went wrong");
+        throw new Error(`Server error: ${response.status}`);
+      }
+
+      let data;
+      try {
+        data = await response.json();
+      } catch (parseErr) {
+        throw new Error("Invalid response from server");
       }
 
       if (data.token) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
         setMessage(`${isRegister ? "Registration" : "Login"} successful!`);
+      } else if (data.error) {
+        throw new Error(data.error);
       }
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Connection error. Please check if backend is running.");
     }
   };
 
