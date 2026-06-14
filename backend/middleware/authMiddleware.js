@@ -1,6 +1,11 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET environment variable is not configured');
+}
+
 const protect = async (req, res, next) => {
   let token;
 
@@ -13,7 +18,7 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
 
       // Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+      const decoded = jwt.verify(token, JWT_SECRET);
 
       // Get user from the token (exclude passwordHash)
       req.user = await User.findById(decoded.id).select('-passwordHash');

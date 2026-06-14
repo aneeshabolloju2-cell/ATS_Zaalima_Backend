@@ -1,11 +1,13 @@
 const express = require('express');
 const dotenv = require('dotenv');
+
+// Load environment variables first
+dotenv.config();
+
 const connectDB = require('./config/db');
 const jobRoutes = require('./routes/jobs');
 const healthRoutes = require('./routes/health');
 const authRoutes = require('./routes/auth');
-
-dotenv.config();
 
 connectDB();
 
