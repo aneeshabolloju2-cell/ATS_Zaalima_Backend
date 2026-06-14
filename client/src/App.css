@@ -1,32 +1,5 @@
-:root {
-  box-sizing: border-box;
-}
-
-*, *::before, *::after {
-  box-sizing: inherit;
-}
-
-html, body, #root {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: #edf4ff;
-  color: #11203c;
-}
-
-.app-root {
-  width: 100%;
+.app {
   min-height: 100vh;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
+  background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1f3a 100%);
+  overflow-x: hidden;
 }
