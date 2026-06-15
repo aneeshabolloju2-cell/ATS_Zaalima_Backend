@@ -1,5 +1,6 @@
 const express = require('express');
 const dotenv = require('dotenv');
+const cors = require('cors');
 
 // Load environment variables first
 dotenv.config();
@@ -8,13 +9,16 @@ const connectDB = require('./config/db');
 const jobRoutes = require('./routes/jobs');
 const healthRoutes = require('./routes/health');
 const authRoutes = require('./routes/auth');
+const applicationRoutes = require('./routes/applications');
 
 connectDB();
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 app.use('/api/health', healthRoutes);
+app.use('/api/applications', applicationRoutes);
 app.use('/', authRoutes);
 app.use('/jobs', jobRoutes);
 

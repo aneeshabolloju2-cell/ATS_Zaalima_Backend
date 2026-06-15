@@ -11,32 +11,31 @@ const protect = async (req, res, next) => {
 
   if (
     req.headers.authorization &&
-    req.headers.authorization.startsWith('Bearer')
+    (req.headers.authorization.startsWith('Bearer ') || req.headers.authorization.startsWith('bearer '))
   ) {
-    try {
-      // Get token from header
-      token = req.headers.authorization.split(' ')[1];
-
-      // Verify token
-      const decoded = jwt.verify(token, JWT_SECRET);
-
-      // Get user from the token (exclude passwordHash)
-      req.user = await User.findById(decoded.id).select('-passwordHash');
-
-      if (!req.user) {
-        return res.status(401).json({ error: 'Not authorized, user not found' });
-      }
-
-      next();
-    } catch (error) {
-      console.error('JWT Verification error:', error.message);
-      return res.status(401).json({ error: 'Not authorized, token failed' });
-    }
+    token = req.headers.authorization.split(' ')[1];
   }
 
   if (!token) {
     return res.status(401).json({ error: 'Not authorized, no token provided' });
   }
+
+  try {
+    // Verify token
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    // Get user from the token (exclude passwordHash)
+    req.user = await User.findById(decoded.id).select('-passwordHash');
+
+    if (!req.user) {
+      return res.status(401).json({ error: 'Not authorized, user not found' });
+    }
+  } catch (error) {
+    console.error('JWT Verification error:', error.message);
+    return res.status(401).json({ error: 'Not authorized, token failed' });
+  }
+
+  next();
 };
 
 module.exports = { protect };
