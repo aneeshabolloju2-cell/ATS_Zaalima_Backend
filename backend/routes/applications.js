@@ -2,6 +2,13 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const upload = require('../middleware/uploadMiddleware');
+const { protect } = require('../middleware/authMiddleware');
+const {
+  applyJob,
+  getRecruiterApplications,
+  getApplicantHistory,
+  updateApplicationStatus,
+} = require('../controllers/applicationController');
 
 // @desc    Upload resume
 // @route   POST /api/applications/upload-resume
@@ -22,17 +29,31 @@ router.post('/upload-resume', (req, res) => {
       return res.status(400).json({ error: 'Please upload a resume file' });
     }
 
+    const fileUrl = `/uploads/${req.file.filename}`;
+
     res.status(200).json({
+      success: true,
       message: 'Resume uploaded successfully',
       file: {
         filename: req.file.filename,
         originalname: req.file.originalname,
         mimetype: req.file.mimetype,
         size: req.file.size,
-        path: req.file.path
-      }
+        path: req.file.path,
+        url: fileUrl,
+        resumeUrl: fileUrl
+      },
+      url: fileUrl,
+      resumeUrl: fileUrl
     });
   });
 });
 
+// Applications CRUD / Operations
+router.post('/', protect, applyJob);
+router.get('/', protect, getRecruiterApplications);
+router.get('/history', protect, getApplicantHistory);
+router.put('/:id/status', protect, updateApplicationStatus);
+
 module.exports = router;
+
