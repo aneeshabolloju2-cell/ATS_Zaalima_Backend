@@ -83,7 +83,8 @@ const getApplicantHistory = async (req, res, next) => {
     }
 
     const applications = await Application.find({ applicantId: req.user._id })
-      .populate('jobId', 'title company location status employmentType salaryRange');
+      .populate('jobId', 'title company location status employmentType salaryRange')
+      .sort({ appliedAt: -1 });
 
     res.status(200).json(applications);
   } catch (error) {
@@ -101,7 +102,7 @@ const updateApplicationStatus = async (req, res, next) => {
     }
 
     const { status } = req.body;
-    const allowedStatuses = ['applied', 'interview', 'offered', 'rejected'];
+    const allowedStatuses = ['applied', 'reviewing', 'interview', 'offered', 'rejected'];
 
     if (!status || !allowedStatuses.includes(status)) {
       return res.status(400).json({ error: `Please provide a valid status: ${allowedStatuses.join(', ')}` });

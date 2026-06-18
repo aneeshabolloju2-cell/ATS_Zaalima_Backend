@@ -5,7 +5,7 @@ const applicationSchema = new mongoose.Schema({
   applicantId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   resumeUrl: String,
   coverLetter: String,
-  status: { type: String, enum: ['applied', 'interview', 'offered', 'rejected'], default: 'applied' },
+  status: { type: String, enum: ['applied', 'reviewing', 'interview', 'offered', 'rejected'], default: 'applied' },
   appliedAt: { type: Date, default: Date.now }
 }, { timestamps: true });
 
