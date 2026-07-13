@@ -14,7 +14,7 @@ const {
 // @route   POST /api/applications/upload-resume
 // @access  Public
 router.post('/upload-resume', (req, res) => {
-  upload.single('resume')(req, res, (err) => {
+  upload.single('resume')(req, res, async (err) => {
     if (err) {
       if (err instanceof multer.MulterError) {
         if (err.code === 'LIMIT_FILE_SIZE') {
@@ -30,6 +30,16 @@ router.post('/upload-resume', (req, res) => {
     }
 
     const fileUrl = `/uploads/${req.file.filename}`;
+    
+    // Extract text from the uploaded PDF
+    let extractedText = '';
+    try {
+      const { extractTextFromPDF } = require('../utils/pdfParser');
+      extractedText = await extractTextFromPDF(req.file.path);
+    } catch (parseError) {
+      console.error('Failed to parse PDF on upload:', parseError);
+      // We still return success but maybe with empty text, so we don't break upload
+    }
 
     res.status(200).json({
       success: true,
@@ -44,7 +54,8 @@ router.post('/upload-resume', (req, res) => {
         resumeUrl: fileUrl
       },
       url: fileUrl,
-      resumeUrl: fileUrl
+      resumeUrl: fileUrl,
+      extractedText
     });
   });
 });

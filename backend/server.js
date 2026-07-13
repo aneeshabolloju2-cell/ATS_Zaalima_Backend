@@ -11,6 +11,9 @@ const jobRoutes = require('./routes/jobs');
 const healthRoutes = require('./routes/health');
 const authRoutes = require('./routes/auth');
 const applicationRoutes = require('./routes/applications');
+const aiRoutes = require('./routes/ai');
+const candidateRoutes = require('./routes/candidates');
+const interviewRoutes = require('./routes/interviews');
 
 connectDB();
 
@@ -21,6 +24,9 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.use('/api/health', healthRoutes);
 app.use('/api/applications', applicationRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/candidates', candidateRoutes);
+app.use('/api/interviews', interviewRoutes);
 app.use('/', authRoutes);
 app.use('/jobs', jobRoutes);
 
